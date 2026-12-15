@@ -1,0 +1,17 @@
+{
+  "name": "cadence",
+  "productName": "Cadence",
+  "version": "1.0.0",
+  "description": "A personal operating system: feel refreshed, get focused, execute, repeat.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "web": "node scripts/serve.js",
+    "package": "npx --yes @electron/packager . Cadence --platform=darwin --arch=arm64 --out=dist --overwrite --ignore=^/test --ignore=^/scripts --ignore=^/dist"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
