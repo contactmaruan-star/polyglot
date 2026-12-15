@@ -78,7 +78,7 @@ ipcMain.handle('sys:battery', async () => {
     if (!out.trim()) return null;
     const n = k => { const m = new RegExp('"' + k + '"\\s*=\\s*(-?\\d+)').exec(out); return m ? +m[1] : null; };
     const yes = k => new RegExp('"' + k + '"\\s*=\\s*Yes').test(out);
-    const design = n('DesignCapacity'), max = n('AppleRawMaxCapacity') ?? n('NominalChargeCapacity');
+    const design = n('DesignCapacity'), max = n('NominalChargeCapacity') ?? n('AppleRawMaxCapacity'); // same basis as System Settings' "Maximum Capacity"
     return { cycles: n('CycleCount'), design, max, health: design && max ? Math.round(max / design * 100) : null,
       percent: n('CurrentCapacity'), charging: yes('IsCharging'), plugged: yes('ExternalConnected') };
   } catch (e) { return null; }
